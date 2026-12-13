@@ -1,0 +1,102 @@
+/* ---------- Base atmosphere ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #040507;
+}
+
+body {
+  font-family: "Helvetica Neue", "Segoe UI", Inter, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A soft key light behind the button, so black liquid has something to read against */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 46%, rgba(132, 146, 176, .48), transparent 72%),
+    radial-gradient(ellipse 90% 70% at 50% 30%, #222734 0%, #0e1118 50%, #030406 100%);
+}
+
+/* Vignette */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .65) 100%);
+}
+
+/* ---------- Canvas layers ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.layer--back  { z-index: 1; }
+.layer--front { z-index: 4; }
+
+/* ---------- Button ---------- */
+.subscribe {
+  position: relative;
+  width: clamp(220px, 58vw, 290px);
+  height: 84px;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  color: #fff;
+  font: inherit;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  background: transparent; /* the liquid body is painted on the canvas */
+  outline: none;
+}
+
+.subscribe__label {
+  position: relative;
+  z-index: 5; /* stays readable above every liquid layer */
+  display: inline-block;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 18px rgba(0, 0, 0, .8);
+}
+
+.subscribe:focus-visible {
+  outline: 2px solid rgba(190, 205, 235, .75);
+  outline-offset: 10px;
+}
+
+/* ---------- Custom cursor (lets tendrils pass both behind and in front) ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 24px;
+  height: 32px;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8));
+  will-change: transform;
+}
+.cursor--top { z-index: 6; }
+.has-cursor, .has-cursor .subscribe { cursor: none; }
+
+/* ---------- Fallback when WebGL2 is unavailable ---------- */
+.no-webgl .subscribe {
+  background: linear-gradient(180deg, #2a2d35 0%, #0b0c0f 42%, #000 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -10px 24px rgba(0, 0, 0, .9),
+    0 18px 40px rgba(0, 0, 0, .7);
+}

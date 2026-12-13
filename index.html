@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06070a">
+  <title>Symbiote Subscribe Button</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <!-- Layer 1: button body, reaching tendrils, rear halves of the coils -->
+    <canvas id="goo-back" class="layer layer--back" aria-hidden="true"></canvas>
+
+    <!-- Layer 2: the real, accessible button (the canvas paints its black body) -->
+    <button id="subscribe" class="subscribe" type="button" aria-pressed="false">
+      <span class="subscribe__label">Subscribe</span>
+    </button>
+
+    <!-- Layer 3: cursor plus the coil halves that wrap in front of it -->
+    <canvas id="goo-front" class="layer layer--front" aria-hidden="true"></canvas>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
